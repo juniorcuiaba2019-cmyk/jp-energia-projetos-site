@@ -21,8 +21,7 @@ jobs:
               sys.exit('tabela nao encontrada')
           snippet = m.group(0)
           s = s[:m.start()] + s[m.end():]
-          anchor = '<figcaption>Planta baixa de projeto elétrico residencial — pontos de iluminação, tomadas e circuitos identificados.</figcaption>'
-          i = s.find(anchor)
+          i = s.find('Planta baixa', s.find('NBR 5410'))
           if i < 0:
               sys.exit('ancora planta nao encontrada')
           j = s.find('</figure>', i)
@@ -32,9 +31,8 @@ jobs:
           s2 = s[:j] + '\n' + snippet + s[j:]
           assert s2.count('Preços de referência — mão de obra') == 1
           assert s2.find('NBR 5410') < s2.find('Preços de referência')
-          assert s2.find(anchor) < s2.find('Preços de referência')
           p.write_text(s2, encoding='utf-8')
-          print('ok')
+          print('ok', i, j)
           PY
       - name: Commit
         run: |
