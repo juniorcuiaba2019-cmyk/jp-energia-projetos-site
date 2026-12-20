@@ -24,10 +24,12 @@ jobs:
           ancora = '<h3>Perfil do Google Meu Negócio</h3>'
           assert s.count(ancora) == 1, s.count(ancora)
           h = s.index(ancora)
-          inicio = s.rfind('<article class="card">', 0, h)
-          assert inicio != -1
+          print('CONTEXTO:', repr(s[max(0, h - 700):h + 300]))
+          inicio = s.rfind('<article', 0, h)
+          assert inicio != -1 and '</article>' not in s[inicio:h], 'sem article aberto'
           fim = s.index('</article>', h) + len('</article>')
           novo = s[inicio:fim]
+          print('CARD ORIGINAL:', novo)
           novo = re.sub(r'<h3>.*?</h3>', '<h3>' + titulo + '</h3>', novo, count=1, flags=re.S)
           texto = 'QR code e link clicável para seu cliente avaliar no Google em segundos — com botões de WhatsApp, Instagram e site. Mais avaliações, mais clientes encontrando você.'
           novo, n = re.subn(r'(<p[^>]*>).*?(</p>)', lambda m: m.group(1) + texto + m.group(2), novo, count=1, flags=re.S)
@@ -48,6 +50,7 @@ jobs:
           assert all(i in novo for i in itens)
           assert 'Pedir orçamento' in novo
           assert 'R$' not in novo, novo
+          print('CARD NOVO:', novo)
           s = s[:fim] + '\n      ' + novo + s[fim:]
           assert s.count(titulo) == 1
           p.write_text(s, encoding='utf-8')
