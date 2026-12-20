@@ -1,0 +1,45 @@
+name: Mover precos
+on:
+  push:
+    paths:
+      - '.github/workflows/atualizar-precos2.yml'
+permissions:
+  contents: write
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover tabela para Projetos eletricos
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          m = re.search(r'<div class="card" style="margin-top:28px"><h3 style="margin-top:0">Preços de referência — mão de obra</h3>.*?</table><p class="muted" style="margin:14px 0 0">.*?</p></div>', s, re.S)
+          if not m:
+              sys.exit('tabela nao encontrada')
+          snippet = m.group(0)
+          s = s[:m.start()] + s[m.end():]
+          anchor = '<figcaption>Planta baixa de projeto elétrico residencial — pontos de iluminação, tomadas e circuitos identificados.</figcaption>'
+          i = s.find(anchor)
+          if i < 0:
+              sys.exit('ancora planta nao encontrada')
+          j = s.find('</figure>', i)
+          if j < 0:
+              sys.exit('figure nao encontrada')
+          j = j + len('</figure>')
+          s2 = s[:j] + '\n' + snippet + s[j:]
+          assert s2.count('Preços de referência — mão de obra') == 1
+          assert s2.find('NBR 5410') < s2.find('Preços de referência')
+          assert s2.find(anchor) < s2.find('Preços de referência')
+          p.write_text(s2, encoding='utf-8')
+          print('ok')
+          PY
+      - name: Commit
+        run: |
+          rm .github/workflows/atualizar-precos2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .github/workflows/atualizar-precos2.yml
+          git diff --cached --quiet && echo "sem alteracoes" || (git commit -m "Move tabela de precos para Projetos eletricos" && git push)
