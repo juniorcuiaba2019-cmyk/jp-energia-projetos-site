@@ -1,0 +1,97 @@
+name: Atualizar site temporario
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Editar index.html
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, textwrap
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          assert 'Energia solar para cada tipo de cliente' not in s
+          reps = [
+              ('projetos elétricos até 800 kVA', 'projetos elétricos e fotovoltaicos'),
+              ('Projetos até 800 kVA', 'Projetos elétricos completos'),
+              ('Projeto elétrico até 800 kVA', 'Projeto elétrico completo'),
+          ]
+          for old, new in reps:
+              print(old, s.count(old))
+              assert s.count(old) >= 1, old
+              s = s.replace(old, new)
+          assert '800 kVA' not in s
+          anchor = '<section class="section" id="sobre">'
+          assert s.count(anchor) == 1, s.count(anchor)
+          secao = textwrap.dedent('''\
+          <section class="section" id="energia-solar">
+            <div class="container">
+              <span class="kicker">Energia solar</span>
+              <h2>Energia solar para cada tipo de cliente</h2>
+              <div class="cards">
+                <article class="card">
+                  <a href="solar-residencial.webp" target="_blank" rel="noopener"><img src="solar-residencial.webp" alt="Painéis solares no telhado de uma residência" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Residencial</h3>
+                  <p>Sistema no telhado da sua casa, crédito na fatura e conta até 90% menor.</p>
+                </article>
+                <article class="card">
+                  <a href="solar-comercial.webp" target="_blank" rel="noopener"><img src="solar-comercial.webp" alt="Painéis solares em cobertura comercial" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Comercial</h3>
+                  <p>Para mercado, salão, academia e empresas: payback rápido com projeto completo.</p>
+                </article>
+                <article class="card">
+                  <a href="solar-rural.webp" target="_blank" rel="noopener"><img src="solar-rural.webp" alt="Painéis solares em propriedade rural" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Rural</h3>
+                  <p>Fazenda, irrigação e bombeamento solar com projeto dimensionado pro campo.</p>
+                </article>
+              </div>
+              <h3 style="margin-top:48px;font-size:1.6rem">Projeto completo, do dimensionamento à homologação</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px">
+                <figure style="margin:0">
+                  <a href="unifilar.jpg" target="_blank" rel="noopener"><img src="unifilar.jpg" alt="Diagrama unifilar do projeto fotovoltaico" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e3e9ef"></a>
+                  <figcaption style="margin-top:10px;color:#5b6b7a">Diagrama unifilar</figcaption>
+                </figure>
+                <figure style="margin:0">
+                  <a href="multifilar.jpg" target="_blank" rel="noopener"><img src="multifilar.jpg" alt="Esquema de ligação multifilar do projeto fotovoltaico" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e3e9ef"></a>
+                  <figcaption style="margin-top:10px;color:#5b6b7a">Esquema de ligação</figcaption>
+                </figure>
+              </div>
+              <p style="margin-top:16px;color:#5b6b7a">Diagrama unifilar e esquema de ligação inclusos no projeto — padrão Energisa MT (NDU-013).</p>
+              <h3 style="margin-top:48px;font-size:1.6rem">Projetos elétricos</h3>
+              <p style="margin-top:12px;color:#5b6b7a">Diagramas unifilares, quadros de distribuição e dimensionamento conforme a NBR 5410.</p>
+              <div class="cards">
+                <article class="card">
+                  <a href="eletrico-residencial.jpg" target="_blank" rel="noopener"><img src="eletrico-residencial.jpg" alt="Projeto elétrico residencial" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Residencial</h3>
+                </article>
+                <article class="card">
+                  <a href="eletrico-comercial.jpg" target="_blank" rel="noopener"><img src="eletrico-comercial.jpg" alt="Projeto elétrico comercial" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Comercial</h3>
+                </article>
+                <article class="card">
+                  <a href="eletrico-industrial.jpg" target="_blank" rel="noopener"><img src="eletrico-industrial.jpg" alt="Projeto elétrico industrial" loading="lazy" style="width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;margin-bottom:14px"></a>
+                  <h3>Industrial</h3>
+                </article>
+              </div>
+              <figure style="margin:28px 0 0">
+                <a href="planta-baixa.jpg" target="_blank" rel="noopener"><img src="planta-baixa.jpg" alt="Planta baixa — instalação elétrica residencial bifásica, circuitos ligados ao quadro" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e3e9ef"></a>
+                <figcaption style="margin-top:12px;color:#5b6b7a">Planta baixa — instalação elétrica residencial bifásica, circuitos ligados ao quadro</figcaption>
+              </figure>
+            </div>
+          </section>
+          ''')
+          s = s.replace(anchor, secao + '\n' + anchor)
+          p.write_text(s, encoding='utf-8')
+          os.remove('.github/workflows/atualizar-site.yml')
+          print('ok')
+          PY
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Adiciona secoes solar e eletrica e remove limite 800 kVA"
+          git push
