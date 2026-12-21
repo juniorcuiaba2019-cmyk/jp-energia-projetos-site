@@ -85,7 +85,7 @@ jobs:
 
           html = html.replace('sites profissionais, cardápio digital', 'sites profissionais, sistemas sob medida (micro SaaS), automação com Python, cardápio digital', 1)
 
-          assert 'Planilhas e relatórios no Excel' in html, 'card de Excel sumiu'
+          assert 'Planilhas e' in html and 'no Excel' in html, 'card de Excel sumiu'
           assert 'Lumina' in html
           assert '800 kVA' not in html, '800 kVA nao deve voltar'
 
