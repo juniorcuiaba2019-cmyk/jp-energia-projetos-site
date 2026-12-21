@@ -1,0 +1,103 @@
+name: Publicar micro SaaS e automacao com Python
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publicar-micro-saas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inserir cards no bloco Digital
+        run: |
+          python3 - <<'PY'
+          import os
+          from urllib.parse import quote
+
+          aprovada = 'media-generation-recrie-a-segunda-imagem-foto-p-0-f8b7f293-8ece-48ef-a302-a4f2a6c9a62b.webp'
+          anterior = 'media-generation-imagem-viral-chamativa-para-se-0-ec8a0e95-e63e-4231-8a02-d2d9572f1957.webp'
+          destino = 'sistema-sob-medida-micro-saas.webp'
+          if os.path.exists(aprovada):
+              os.replace(aprovada, destino)
+          if os.path.exists(anterior):
+              os.remove(anterior)
+          assert os.path.exists(destino), 'imagem aprovada nao encontrada'
+          assert any(f.startswith('google') and f.endswith('.html') for f in os.listdir('.')), 'arquivo de verificacao ausente'
+
+          with open('index.html', encoding='utf-8') as f:
+              html = f.read()
+
+          wa_saas = 'https://wa.me/5565996459307?text=' + quote('Olá, Junior! Quero um orçamento de um sistema sob medida (micro SaaS) para o meu negócio.')
+          wa_python = 'https://wa.me/5565996459307?text=' + quote('Olá, Junior! Quero um orçamento de automação com Python para a minha empresa.')
+
+          bloco = '''
+          <style>
+          .saas-destaque{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;background:linear-gradient(135deg,#071b2e,#0b2f4d);color:#fff;border-radius:20px;padding:32px;margin:0 0 22px;box-shadow:0 18px 40px rgba(7,27,46,.25)}
+          .saas-destaque img{width:100%;height:100%;max-height:460px;object-fit:cover;border-radius:16px;display:block}
+          .saas-badge{display:inline-block;background:#f97316;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.08em;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+          .saas-destaque h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;margin:0 0 12px;color:#fff}
+          .saas-destaque p{color:#dbe7f3;line-height:1.6;margin:0 0 16px}
+          .saas-lista{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+          .saas-lista li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;font-size:.9rem}
+          .saas-prova{background:rgba(249,115,22,.14);border-left:4px solid #f97316;border-radius:10px;padding:14px 16px}
+          .saas-btn{display:inline-block;background:#25d366;color:#06351a;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:12px;margin-top:6px}
+          .saas-nota{display:block;color:#b9cbdd;margin-top:10px;font-size:.9rem}
+          .python-destaque{border:2px solid #f97316;border-radius:16px;padding:24px;margin:0 0 28px;background:#fff}
+          .python-destaque h3{margin:0 0 10px}
+          .python-destaque p{line-height:1.6;margin:0 0 14px}
+          @media(max-width:820px){.saas-destaque{grid-template-columns:1fr;padding:24px}.saas-destaque img{max-height:380px}}
+          </style>
+          <article class="saas-destaque" id="sistemas-sob-medida">
+            <div>
+              <span class="saas-badge">NOVO &bull; MICRO SaaS</span>
+              <h3>Sistemas sob medida para o seu neg&oacute;cio (micro SaaS)</h3>
+              <p>Transforme o controle no caderno ou na planilha em um sistema no celular, feito para o jeito que a sua empresa trabalha &mdash; sem pagar por fun&ccedil;&otilde;es que voc&ecirc; n&atilde;o usa.</p>
+              <ul class="saas-lista">
+                <li>Agenda</li><li>Caixa e comiss&otilde;es</li><li>Chamados e ordens de servi&ccedil;o</li><li>Estoque</li><li>Relat&oacute;rios em PDF</li><li>Login individual com permiss&otilde;es por fun&ccedil;&atilde;o</li><li>Confirma&ccedil;&atilde;o pelo WhatsApp</li><li>Instal&aacute;vel como aplicativo</li>
+              </ul>
+              <p class="saas-prova"><strong>Prova real:</strong> sistema entregue ao <strong>Lumina Sal&atilde;o</strong> &mdash; agenda e caixa com login individual, fechamento por quinzena, relat&oacute;rios em PDF e confirma&ccedil;&atilde;o pelo WhatsApp.</p>
+              <a class="saas-btn" href="WA_SAAS" target="_blank" rel="noopener">Pedir or&ccedil;amento pelo WhatsApp</a>
+              <span class="saas-nota">Sem pre&ccedil;o fechado: o or&ccedil;amento &eacute; conforme o que o seu neg&oacute;cio precisa.</span>
+            </div>
+            <img src="/sistema-sob-medida-micro-saas.webp" alt="Junior, da JP Energia &amp; Projetos, apresentando sistema sob medida no celular para o seu neg&oacute;cio" loading="lazy">
+          </article>
+          <article class="python-destaque" id="automacao-python">
+            <h3>Automa&ccedil;&atilde;o com Python</h3>
+            <p>Relat&oacute;rios autom&aacute;ticos, organiza&ccedil;&atilde;o de dados e as tarefas repetitivas da sua empresa feitas sozinhas &mdash; integrado com Excel, para voc&ecirc; parar de copiar, colar e conferir planilha na m&atilde;o.</p>
+            <a class="ask" href="WA_PYTHON" target="_blank" rel="noopener">Pedir or&ccedil;amento pelo WhatsApp</a>
+          </article>
+          '''.replace('WA_SAAS', wa_saas).replace('WA_PYTHON', wa_python)
+
+          ancora = '<h3 class="group-title">Digital</h3>'
+          assert ancora in html, 'bloco Digital nao encontrado'
+          if 'id="sistemas-sob-medida"' not in html:
+              html = html.replace(ancora, ancora + bloco, 1)
+
+          opcao = '<option value="Cardápio digital">Cardápio digital</option>'
+          if 'Sistema sob medida (micro SaaS)' not in html and opcao in html:
+              html = html.replace(opcao, opcao + '<option value="Sistema sob medida (micro SaaS)">Sistema sob medida (micro SaaS)</option><option value="Automação com Python">Automação com Python</option>', 1)
+
+          html = html.replace('sites profissionais, cardápio digital', 'sites profissionais, sistemas sob medida (micro SaaS), automação com Python, cardápio digital', 1)
+
+          assert 'Planilhas e relatórios no Excel' in html, 'card de Excel sumiu'
+          assert 'Lumina' in html
+          assert '800 kVA' not in html, '800 kVA nao deve voltar'
+
+          with open('index.html', 'w', encoding='utf-8') as f:
+              f.write(html)
+          print('index.html atualizado')
+          PY
+      - name: Publicar alteracoes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'Sem alteracoes'; exit 0; fi
+          git commit -m 'Adiciona sistemas sob medida (micro SaaS) e automacao com Python ao bloco Digital'
+          git push
