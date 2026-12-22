@@ -19,8 +19,6 @@ jobs:
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
           antes = s.count('800 kVA')
-          for m in re.finditer('800 kVA', s):
-              print('contexto800:', s[max(0,m.start()-120):m.end()+120].replace(chr(10),' '))
           s, n1 = re.subn(r'(<img class="brand-logo" src=")data:[^"]+(")', r'\1logo-jp.webp\2', s)
           s, n2 = re.subn(r'(<link rel="icon"[^>]*href=")data:[^"]+(")', r'\1logo-jp.webp\2', s)
           s, n3 = re.subn(r'("logo":\s*")data:[^"]+(")', r'\1https://www.jpenergiaprojetos.com.br/logo-jp.webp\2', s)
@@ -29,7 +27,7 @@ jobs:
           assert s.count('800 kVA') == antes
           s = s.replace('width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;', 'width:56px;height:56px;flex:none;border-radius:14px;object-fit:contain;background:#fff;padding:2px;box-sizing:border-box;')
           s = s.replace('footer .brand-logo{width:56px;height:56px}', 'footer .brand-logo{width:104px;height:104px;border-radius:18px}')
-          assert pathlib.Path('google8a2cbdca60c8b8d2.html').exists()
+          assert pathlib.Path('google1af7c973b3a409d4.html').exists()
           p.write_text(s, encoding='utf-8')
           PY
           git config user.name 'github-actions[bot]'
