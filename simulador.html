@@ -31,6 +31,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(15px,4
 <header><div class="logo">JP ENERGIA &amp; PROJETOS</div>
 <h1>Simule sua <span>economia</span> com energia solar</h1>
 <p class="sub">Informe sua conta de luz ou envie a fatura e veja na hora o kit ideal, o preço instalado e em quanto tempo ele se paga.</p></header>
+<p style="background:#f5b921;color:#07142e;font-weight:bold;padding:12px 16px;border-radius:12px;text-align:center;margin:16px auto 0;max-width:720px">💳 Financiamento em até 60x sem entrada — sujeito a análise de crédito</p>
 <section class="card">
 <h2>1. Sua conta de <span>energia</span></h2>
 <p class="hint">Preencha o valor da conta <b>ou</b> o consumo em kWh/mês (se souber os dois, melhor ainda).</p>
@@ -212,7 +213,8 @@ $('enviar').addEventListener('click',function(){
  linhas.push('Nova conta estimada: '+fmt(atual.nova)+'/mês');
  linhas.push('Payback estimado: '+(atual.paybackMeses?num(atual.paybackMeses/12,1)+' anos ('+num(Math.round(atual.paybackMeses))+' meses)':'a calcular na proposta'));
  linhas.push('','Sei que é uma simulação estimada e que o valor final vem após a análise da conta e a visita. Podem me passar a proposta completa?');
- if(origem.indexOf('conta enviada')===0)linhas.push('','📎 Vou anexar aqui na conversa o PDF/foto da minha conta de energia para conferência.');window.open('https://wa.me/5565996459307?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+ linhas.push('','Tenho interesse em financiamento em até 60x sem entrada.');
+if(origem.indexOf('conta enviada')===0)linhas.push('','📎 Vou anexar aqui na conversa o PDF/foto da minha conta de energia para conferência.');window.open('https://wa.me/5565996459307?text='+encodeURIComponent(linhas.join('\n')),'_blank');
 });
 </script>
 </body>
