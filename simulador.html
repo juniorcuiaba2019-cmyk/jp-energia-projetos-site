@@ -95,7 +95,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(15px,4
 <div><label for="email">E-mail (opcional)</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
 </div>
 <div id="statusLead" role="status" style="margin-top:12px;font-weight:bold;color:#ffd76a"></div>
-<button class="btn green" id="enviar" type="button">💬 Enviar simulação no WhatsApp</button>
+<button class="btn green" id="enviar" type="button">💬 Enviar simulação no WhatsApp</button><p class="hint" style="margin-top:12px">Ao abrir o WhatsApp, anexe o PDF/foto da conta na conversa (ícone de clipe) para a JP conferir.</p>
 <a class="btn outline" href="index.html">← Voltar para a página inicial</a>
 </section>
 <p class="aviso">⚠️ Simulação estimada, feita com base nos dados informados e na tabela vigente da JP Energia &amp; Projetos. A economia pode chegar a cerca de 90% da conta (taxa mínima da concessionária e iluminação pública continuam). O valor final é confirmado após a análise da sua conta de energia e a visita técnica ao local.</p>
@@ -212,7 +212,7 @@ $('enviar').addEventListener('click',function(){
  linhas.push('Nova conta estimada: '+fmt(atual.nova)+'/mês');
  linhas.push('Payback estimado: '+(atual.paybackMeses?num(atual.paybackMeses/12,1)+' anos ('+num(Math.round(atual.paybackMeses))+' meses)':'a calcular na proposta'));
  linhas.push('','Sei que é uma simulação estimada e que o valor final vem após a análise da conta e a visita. Podem me passar a proposta completa?');
- window.open('https://wa.me/5565996459307?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+ if(origem.indexOf('conta enviada')===0)linhas.push('','📎 Vou anexar aqui na conversa o PDF/foto da minha conta de energia para conferência.');window.open('https://wa.me/5565996459307?text='+encodeURIComponent(linhas.join('\n')),'_blank');
 });
 </script>
 </body>
