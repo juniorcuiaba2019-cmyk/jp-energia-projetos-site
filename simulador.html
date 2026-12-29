@@ -23,6 +23,7 @@ label{display:block;font-weight:bold;margin:16px 0 6px}input,select{width:100%;p
 .preco{font-size:clamp(38px,10vw,64px);font-weight:bold;line-height:1.1}.preco small{display:block;font-size:16px;color:#c9d4ea;font-weight:normal}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(15px,4vw,18px)}th{background:#f5b921;color:#07142e;padding:12px 6px;text-align:left}td{padding:12px 6px;border-bottom:1px solid #27406e}tbody tr{cursor:pointer}tbody tr:hover{background:#14305f}tr.sel{background:#3a2c05;outline:2px solid #f5b921}tr.sel td{color:#ffd76a;font-weight:bold}
 .aviso{color:#c9d4ea;font-size:14px;margin-top:22px;text-align:center}footer{text-align:center;color:#8fa3c4;margin-top:30px;font-size:14px}
+#arquivo{display:none}.filebtn{display:block;width:100%;background:linear-gradient(180deg,#ffd76a,#f5b921);color:#07142e;border:2px solid #f5b921;border-radius:14px;padding:18px 14px;font-size:19px;font-weight:bold;cursor:pointer;text-align:center;margin-top:6px;box-shadow:0 8px 24px rgba(245,185,33,.35);word-break:break-word}#nomeArquivo{margin-top:10px;color:#c9d4ea;font-size:15px;text-align:center;word-break:break-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -48,8 +49,10 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(15px,4
 <section class="card">
 <h2>Ou envie sua <span>conta de energia</span></h2>
 <p class="hint">Envie o PDF ou uma foto da fatura que lemos o consumo, o valor e a tarifa para você conferir.</p>
-<label for="arquivo">PDF ou foto da conta</label>
-<input id="arquivo" type="file" accept="application/pdf,image/*">
+<label>PDF ou foto da conta</label>
+<button class="filebtn" id="escolherArquivo" type="button">📄 Enviar PDF ou foto da conta</button>
+<div id="nomeArquivo">Nenhum arquivo escolhido ainda</div>
+<input id="arquivo" type="file" accept="application/pdf,image/*" hidden>
 <div class="priv">🔒 <b>Seu arquivo não sai do seu aparelho.</b> A leitura é feita aqui mesmo, no seu celular ou computador — nada é enviado para servidor nenhum.</div>
 <div id="status" role="status"></div>
 <div id="extraido">
@@ -164,8 +167,9 @@ $('usarExtraido').addEventListener('click',function(){
  if($('exTarifa').value)$('tarifa').value=$('exTarifa').value;
  calcular();
 });
+$('escolherArquivo').addEventListener('click',function(){$('arquivo').click()});
 $('arquivo').addEventListener('change',function(){
- var f=this.files&&this.files[0];if(!f)return;
+ var f=this.files&&this.files[0];if(!f)return;$('nomeArquivo').textContent='📎 '+f.name;
  $('extraido').style.display='none';
  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
   status('Lendo o PDF no seu aparelho…');
