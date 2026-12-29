@@ -21,7 +21,7 @@ jobs:
               p.write_text(s.replace(velho, novo), encoding='utf-8')
           faixa = '💳 Financiamento em até 60x sem entrada — sujeito a análise de crédito'
           estilo = 'background:#f5b921;color:#07142e;font-weight:bold;padding:12px 16px;border-radius:12px;text-align:center;'
-          trocar('index.html', 'receba o orçamento no seu WhatsApp.</p>', 'receba o orçamento no seu WhatsApp. Financiamento em até 60x sem entrada (sujeito a análise de crédito).</p>')
+          trocar('index.html', 'cadastro rápido e orçamento no seu WhatsApp.</p>', 'cadastro rápido e orçamento no seu WhatsApp. Financiamento em até 60x sem entrada (sujeito a análise de crédito).</p>')
           trocar('index.html', '<h2>Projeto fotovoltaico completo, sem dor de cabeça</h2>', '<h2>Projeto fotovoltaico completo, sem dor de cabeça</h2>\n<p style="' + estilo + 'margin:16px 0">' + faixa + '</p>')
           trocar('simulador.html', '<p class="sub">Informe o valor da conta ou envie a fatura e veja quanto você economiza e em quanto tempo o sistema se paga.</p>', '<p class="sub">Informe o valor da conta ou envie a fatura e veja quanto você economiza e em quanto tempo o sistema se paga.</p>\n<p style="' + estilo + 'margin:16px auto 0;max-width:720px">' + faixa + '</p>')
           trocar('simulador.html', "if(origem.indexOf('conta enviada')>-1)", "linhas.push('','Tenho interesse em financiamento em até 60x sem entrada.');\nif(origem.indexOf('conta enviada')>-1)")
