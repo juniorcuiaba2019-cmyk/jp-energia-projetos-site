@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador Solar | JP Energia &amp; Projetos</title>
+<meta name="description" content="Simule seu kit de energia solar em Várzea Grande e Cuiabá: placas de 620W, preço instalado, economia e payback.">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#07142e;color:#fff;line-height:1.5}
+a{color:#f5b921}.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 8px 8px}.logo{font-size:15px;letter-spacing:3px;color:#f5b921;font-weight:bold}h1{font-size:clamp(30px,7vw,52px);line-height:1.1;margin:10px 0}h1 span{color:#f5b921}.sub{color:#c9d4ea;font-size:clamp(16px,4vw,20px);max-width:640px;margin:0 auto}
+.card{background:#0d2147;border:1px solid #27406e;border-radius:18px;padding:22px 18px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h2{margin:0 0 6px;font-size:clamp(22px,5vw,30px)}h2 span{color:#f5b921}.hint{color:#c9d4ea;margin:0 0 16px}
+label{display:block;font-weight:bold;margin:16px 0 6px}input,select{width:100%;padding:15px;border-radius:12px;border:2px solid #33507f;background:#fff;color:#07142e;font-size:19px}input:focus,select:focus{outline:3px solid #f5b921}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-size:20px;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;margin-top:20px}
+.gold{background:#f5b921;color:#07142e}.green{background:#1faa55;color:#fff}.outline{background:transparent;color:#f5b921;border:2px solid #f5b921}
+.priv{background:#102a56;border-left:5px solid #f5b921;border-radius:10px;padding:12px 14px;color:#e7edf9;margin-top:14px}
+#status{margin-top:12px;color:#ffd76a;font-weight:bold;min-height:24px}.erro{color:#ff9c9c!important}
+#extraido{display:none;background:#0a1a38;border:1px dashed #f5b921;border-radius:14px;padding:16px;margin-top:16px}
+#resultado{display:none;text-align:center}.kitnome{font-size:clamp(26px,6vw,40px);font-weight:bold;color:#f5b921;margin:6px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.num{background:#0a1a38;border:1px solid #27406e;border-radius:14px;padding:16px 8px}.num b{display:block;font-size:clamp(24px,6vw,36px);color:#f5b921;line-height:1.15}.num small{color:#c9d4ea;font-size:14px}
+.preco{font-size:clamp(38px,10vw,64px);font-weight:bold;line-height:1.1}.preco small{display:block;font-size:16px;color:#c9d4ea;font-weight:normal}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:clamp(15px,4vw,18px)}th{background:#f5b921;color:#07142e;padding:12px 6px;text-align:left}td{padding:12px 6px;border-bottom:1px solid #27406e}tbody tr{cursor:pointer}tbody tr:hover{background:#14305f}tr.sel{background:#3a2c05;outline:2px solid #f5b921}tr.sel td{color:#ffd76a;font-weight:bold}
+.aviso{color:#c9d4ea;font-size:14px;margin-top:22px;text-align:center}footer{text-align:center;color:#8fa3c4;margin-top:30px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">JP ENERGIA &amp; PROJETOS</div>
+<h1>Simule sua <span>economia</span> com energia solar</h1>
+<p class="sub">Informe sua conta de luz ou envie a fatura e veja na hora o kit ideal, o preço instalado e em quanto tempo ele se paga.</p></header>
+<section class="card">
+<h2>1. Sua conta de <span>energia</span></h2>
+<p class="hint">Preencha o valor da conta <b>ou</b> o consumo em kWh/mês (se souber os dois, melhor ainda).</p>
+<div class="grid">
+<div><label for="valor">Valor da conta (R$)</label><input id="valor" inputmode="decimal" placeholder="Ex.: 600 ou 5.500,00"></div>
+<div><label for="consumo">Consumo (kWh/mês)</label><input id="consumo" inputmode="decimal" placeholder="Ex.: 600"></div>
+</div>
+<div class="grid">
+<div><label for="cidade">Cidade</label><select id="cidade"><option>Várzea Grande</option><option>Cuiabá</option><option>Outra cidade da região</option></select></div>
+<div><label for="telhado">Tipo de telhado (opcional)</label><select id="telhado"><option value="">Não sei / não informado</option><option>Cerâmica (telha de barro)</option><option>Fibrocimento (eternit)</option><option>Metálico / zinco</option><option>Laje</option><option>Solo</option><option>Outro</option></select></div>
+</div>
+<label for="tarifa">Tarifa estimada (R$/kWh)</label><input id="tarifa" inputmode="decimal" value="1,00">
+<p class="hint" style="margin-top:6px">Usada só para converter valor em consumo quando você não informa o kWh. Se enviar a conta, lemos a tarifa dela.</p>
+<button class="btn gold" id="calcular" type="button">☀️ Calcular minha economia</button>
+</section>
+<section class="card">
+<h2>Ou envie sua <span>conta de energia</span></h2>
+<p class="hint">Envie o PDF ou uma foto da fatura que lemos o consumo, o valor e a tarifa para você conferir.</p>
+<label for="arquivo">PDF ou foto da conta</label>
+<input id="arquivo" type="file" accept="application/pdf,image/*">
+<div class="priv">🔒 <b>Seu arquivo não sai do seu aparelho.</b> A leitura é feita aqui mesmo, no seu celular ou computador — nada é enviado para servidor nenhum.</div>
+<div id="status" role="status"></div>
+<div id="extraido">
+<b>Confira os dados lidos da conta</b> (pode corrigir se algo estiver errado):
+<div class="grid">
+<div><label for="exConsumo">Consumo (kWh/mês)</label><input id="exConsumo" inputmode="decimal"></div>
+<div><label for="exValor">Valor total (R$)</label><input id="exValor" inputmode="decimal"></div>
+</div>
+<label for="exTarifa">Tarifa (R$/kWh)</label><input id="exTarifa" inputmode="decimal">
+<button class="btn gold" id="usarExtraido" type="button">Usar estes dados e calcular</button>
+</div>
+<p class="hint" style="margin-top:16px">Não conseguiu enviar ou a leitura falhou? Sem problema: preencha os campos acima manualmente ou <a href="https://wa.me/5565996459307?text=Ol%C3%A1!%20Quero%20simular%20energia%20solar%20e%20vou%20enviar%20minha%20conta%20de%20energia." target="_blank" rel="noopener">mande a conta direto no nosso WhatsApp</a>.</p>
+</section>
+<section class="card" id="resultado">
+<h2>Seu kit <span>recomendado</span></h2>
+<div class="kitnome" id="rKit"></div>
+<div class="preco"><small>Preço instalado</small><span id="rPreco"></span></div>
+<div class="nums">
+<div class="num"><b id="rPlacas"></b><small>placas de 620W</small></div>
+<div class="num"><b id="rPotencia"></b><small>potência do sistema</small></div>
+<div class="num"><b id="rEconomia"></b><small>economia por mês (até ~90% da conta)</small></div>
+<div class="num"><b id="rNovaConta"></b><small>sua nova conta estimada</small></div>
+<div class="num"><b id="rEconomiaAno"></b><small>economia por ano</small></div>
+<div class="num"><b id="rPayback"></b><small>payback (retorno do investimento)</small></div>
+</div>
+<p class="hint" id="rBase" style="margin-top:16px"></p>
+</section>
+<section class="card">
+<h2>Tabela de <span>kits JP</span></h2>
+<p class="hint">Placas de 620W, preço já instalado. Toque em um kit para ver a simulação dele.</p>
+<table><thead><tr><th>Kit (kWh/mês)</th><th>Placas 620W</th><th>Preço instalado</th></tr></thead><tbody id="tabela"></tbody></table>
+<p class="hint" style="margin-top:12px">Consumo acima de 6.000 kWh/mês: projeto sob medida, dimensionado para o seu caso.</p>
+</section>
+<section class="card">
+<h2>Receber proposta no <span>WhatsApp</span></h2>
+<p class="hint">Deixe seu nome e WhatsApp que abrimos a conversa já com a sua simulação completa.</p>
+<label for="nome">Seu nome</label><input id="nome" autocomplete="name" placeholder="Ex.: Maria Silva">
+<div class="grid">
+<div><label for="whats">WhatsApp com DDD</label><input id="whats" inputmode="tel" autocomplete="tel" placeholder="Ex.: (65) 99999-9999"></div>
+<div><label for="email">E-mail (opcional)</label><input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+</div>
+<div id="statusLead" role="status" style="margin-top:12px;font-weight:bold;color:#ffd76a"></div>
+<button class="btn green" id="enviar" type="button">💬 Enviar simulação no WhatsApp</button>
+<a class="btn outline" href="index.html">← Voltar para a página inicial</a>
+</section>
+<p class="aviso">⚠️ Simulação estimada, feita com base nos dados informados e na tabela vigente da JP Energia &amp; Projetos. A economia pode chegar a cerca de 90% da conta (taxa mínima da concessionária e iluminação pública continuam). O valor final é confirmado após a análise da sua conta de energia e a visita técnica ao local.</p>
+<footer>JP Energia &amp; Projetos — Várzea Grande e Cuiabá/MT<br><a href="https://wa.me/5565996459307" target="_blank" rel="noopener">WhatsApp (65) 99645-9307</a></footer>
+</div>
+<script>
+var KITS=[[300,4,7989],[500,7,10990],[600,8,11690],[700,9,13990],[800,11,16300],[1000,14,17490],[1200,16,21990],[1500,20,25990],[2000,27,33990],[2500,34,36990],[3000,41,42990],[4000,54,54990],[5000,68,64990],[6000,82,76990]];
+var atual=null, origem='preenchimento manual';
+function $(id){return document.getElementById(id)}
+function parseBR(s){if(s==null)return NaN;s=String(s).replace(/R\$/gi,'').replace(/\s/g,'').trim();if(!s)return NaN;if(s.indexOf(',')>-1){s=s.replace(/\./g,'').replace(',','.')}else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}return parseFloat(s)}
+function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})}
+function fmt2(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function kitPara(consumo){for(var i=0;i<KITS.length;i++){if(consumo<=KITS[i][0])return{kwh:KITS[i][0],placas:KITS[i][1],preco:KITS[i][2]}}return{kwh:Math.ceil(consumo),placas:Math.ceil(consumo/95),preco:null}}
+function mostrar(kit,consumo,conta,tarifa){
+ var cobertura=Math.min(1,kit.kwh/consumo), economia=conta*0.9*cobertura, nova=conta-economia;
+ var paybackMeses=kit.preco&&economia>0?kit.preco/economia:null;
+ atual={kit:kit,consumo:consumo,conta:conta,tarifa:tarifa,economia:economia,nova:nova,paybackMeses:paybackMeses};
+ $('rKit').textContent=kit.preco?('Kit '+num(kit.kwh)+' kWh/mês'):'Projeto sob medida — '+num(kit.kwh)+' kWh/mês';
+ $('rPreco').textContent=kit.preco?fmt(kit.preco):'Sob medida';
+ $('rPlacas').textContent=num(kit.placas);
+ $('rPotencia').textContent=num(kit.placas*0.62,2)+' kWp';
+ $('rEconomia').textContent=fmt(economia);
+ $('rNovaConta').textContent=fmt(nova);
+ $('rEconomiaAno').textContent=fmt(economia*12);
+ $('rPayback').textContent=paybackMeses?(num(paybackMeses/12,1)+' anos ('+num(Math.round(paybackMeses))+' meses)'):'a calcular na proposta';
+ $('rBase').textContent='Base da simulação: conta de '+fmt2(conta)+' • consumo de '+num(Math.round(consumo))+' kWh/mês • tarifa de '+fmt2(tarifa)+'/kWh • '+$('cidade').value+'.';
+ $('resultado').style.display='block';
+ var linhas=$('tabela').rows;for(var i=0;i<linhas.length;i++){linhas[i].className=(KITS[i]&&KITS[i][0]===kit.kwh&&kit.preco)?'sel':''}
+ $('resultado').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function calcular(){
+ var conta=parseBR($('valor').value), consumo=parseBR($('consumo').value), tarifa=parseBR($('tarifa').value);
+ if(!(tarifa>0))tarifa=1;
+ if(!(conta>0)&&!(consumo>0)){alert('Informe o valor da conta ou o consumo em kWh/mês para calcular.');return}
+ if(!(consumo>0))consumo=conta/tarifa;
+ if(!(conta>0))conta=consumo*tarifa;
+ mostrar(kitPara(consumo),consumo,conta,tarifa);
+}
+$('calcular').addEventListener('click',function(){origem='preenchimento manual';calcular()});
+var tb=$('tabela');
+KITS.forEach(function(k){var tr=document.createElement('tr');tr.innerHTML='<td><b>'+num(k[0])+' kWh</b></td><td>'+k[1]+' placas</td><td><b>'+fmt(k[2])+'</b></td>';tr.title='Simular o kit de '+num(k[0])+' kWh';tr.addEventListener('click',function(){origem='kit escolhido na tabela';var tarifa=parseBR($('tarifa').value);if(!(tarifa>0))tarifa=1;var conta=parseBR($('valor').value);var consumo=parseBR($('consumo').value);if(!(consumo>0))consumo=k[0];if(!(conta>0))conta=consumo*tarifa;mostrar({kwh:k[0],placas:k[1],preco:k[2]},consumo,conta,tarifa)});tb.appendChild(tr)});
+function status(msg,erro){var s=$('status');s.textContent=msg;s.className=erro?'erro':''}
+function carregarScript(src){return new Promise(function(res,rej){var sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+function extrair(texto){
+ var t=' '+texto.replace(/\s+/g,' ')+' ', consumo=NaN, valor=NaN, tarifa=NaN, m;
+ var linhas=texto.split(/\n+/);
+ for(var i=0;i<linhas.length&&!(consumo>0);i++){if(/consumo/i.test(linhas[i])){m=linhas[i].match(/(\d[\d.]*)(?:,\d+)?\s*kwh/i);if(m)consumo=parseBR(m[1])}}
+ if(!(consumo>0)){var cands=[],re=/(\d[\d.]*)(?:,\d+)?\s*kwh/gi;while((m=re.exec(t))){var v=parseBR(m[1]);if(v>=30&&v<=30000)cands.push(v)}if(cands.length)consumo=Math.max.apply(null,cands)}
+ var mt=t.match(/(?:total a pagar|valor a pagar|total da fatura|total)[^0-9]{0,40}([\d.]+,\d{2})/i);
+ if(mt)valor=parseBR(mt[1]);
+ if(!(valor>0)){var vals=[],re2=/R\$\s*([\d.]+,\d{2})/gi;while((m=re2.exec(t))){vals.push(parseBR(m[1]))}if(vals.length)valor=Math.max.apply(null,vals)}
+ var mf=t.match(/(?:tarifa|pre[çc]o unit|valor unit)[^0-9]{0,40}(0[.,]\d{2,6})/i);
+ if(mf)tarifa=parseBR(mf[1]);
+ if(!(tarifa>0)&&valor>0&&consumo>0){var r=valor/consumo;if(r>=0.3&&r<=2.5)tarifa=r}
+ return{consumo:consumo,valor:valor,tarifa:tarifa};
+}
+function preencherExtraido(d,tipo){
+ if(!(d.consumo>0)&&!(d.valor>0)){status('Não consegui ler os dados dessa conta. Confira se a foto está nítida e inteira, preencha os campos manualmente acima ou mande a conta no nosso WhatsApp que simulamos para você.',true);return}
+ $('exConsumo').value=d.consumo>0?num(Math.round(d.consumo)):'';
+ $('exValor').value=d.valor>0?num(d.valor,2):'';
+ $('exTarifa').value=d.tarifa>0?num(d.tarifa,4):'';
+ $('extraido').style.display='block';origem='conta enviada ('+tipo+')';
+ status('✅ Conta lida no seu aparelho! Confira os dados abaixo e toque em "Usar estes dados e calcular".');
+}
+$('usarExtraido').addEventListener('click',function(){
+ if($('exConsumo').value)$('consumo').value=$('exConsumo').value;
+ if($('exValor').value)$('valor').value=$('exValor').value;
+ if($('exTarifa').value)$('tarifa').value=$('exTarifa').value;
+ calcular();
+});
+$('arquivo').addEventListener('change',function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ $('extraido').style.display='none';
+ if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+  status('Lendo o PDF no seu aparelho…');
+  carregarScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(function(){
+   window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   return f.arrayBuffer();
+  }).then(function(buf){return window.pdfjsLib.getDocument({data:buf}).promise}).then(function(pdf){
+   var paginas=[];for(var i=1;i<=pdf.numPages;i++)paginas.push(pdf.getPage(i));
+   return Promise.all(paginas);
+  }).then(function(pags){return Promise.all(pags.map(function(p){return p.getTextContent()}))}).then(function(conteudos){
+   var texto=conteudos.map(function(c){return c.items.map(function(it){return it.str}).join(' ')}).join('\n');
+   if(texto.replace(/\s/g,'').length<30){status('Esse PDF parece ser uma imagem escaneada, sem texto. Tire uma foto da conta e envie a foto, preencha manualmente ou mande no WhatsApp.',true);return}
+   preencherExtraido(extrair(texto),'PDF');
+  }).catch(function(){status('Não consegui ler esse PDF. Preencha os campos manualmente acima ou mande a conta no nosso WhatsApp.',true)});
+ }else if(/^image\//.test(f.type)){
+  status('Lendo a foto no seu aparelho… isso pode levar alguns segundos.');
+  carregarScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js').then(function(){
+   return window.Tesseract.recognize(f,'por',{logger:function(m){if(m.status==='recognizing text')status('Lendo a foto no seu aparelho… '+Math.round(m.progress*100)+'%')}});
+  }).then(function(r){preencherExtraido(extrair(r.data.text),'foto')}).catch(function(){status('Não consegui ler essa foto. Tente uma foto mais nítida e reta, preencha manualmente ou mande a conta no nosso WhatsApp.',true)});
+ }else{status('Formato não reconhecido. Envie o PDF da conta ou uma foto (JPG/PNG), ou preencha manualmente.',true)}
+});
+$('enviar').addEventListener('click',function(){
+ var nome=$('nome').value.trim(), whats=$('whats').value.replace(/\D/g,''), email=$('email').value.trim(), sl=$('statusLead');
+ if(!atual){sl.textContent='Primeiro faça a simulação acima (calcule ou toque em um kit da tabela).';window.scrollTo({top:0,behavior:'smooth'});return}
+ if(nome.length<2){sl.textContent='Informe seu nome para continuarmos.';$('nome').focus();return}
+ if(whats.length<10||whats.length>13){sl.textContent='Informe seu WhatsApp com DDD (ex.: 65 99999-9999).';$('whats').focus();return}
+ if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){sl.textContent='Confira o e-mail informado ou deixe o campo vazio.';$('email').focus();return}
+ sl.textContent='';
+ var k=atual.kit;
+ var linhas=['Olá, JP Energia & Projetos! Fiz a simulação no site e quero minha proposta de energia solar.','',
+ 'Nome: '+nome,'WhatsApp: '+$('whats').value.trim()];
+ if(email)linhas.push('E-mail: '+email);
+ linhas.push('Cidade: '+$('cidade').value);
+ if($('telhado').value)linhas.push('Telhado: '+$('telhado').value);
+ linhas.push('Conta de energia: '+fmt2(atual.conta)+' / consumo de '+num(Math.round(atual.consumo))+' kWh/mês (tarifa '+fmt2(atual.tarifa)+'/kWh)');
+ linhas.push('Origem dos dados: '+origem);
+ linhas.push('Kit recomendado: '+(k.preco?num(k.kwh)+' kWh/mês':'projeto sob medida para '+num(k.kwh)+' kWh/mês')+' — '+num(k.placas)+' placas de 620W ('+num(k.placas*0.62,2)+' kWp)');
+ linhas.push('Valor do kit instalado: '+(k.preco?fmt(k.preco):'sob medida (a orçar)'));
+ linhas.push('Economia estimada: '+fmt(atual.economia)+'/mês (até ~90% da conta)');
+ linhas.push('Nova conta estimada: '+fmt(atual.nova)+'/mês');
+ linhas.push('Payback estimado: '+(atual.paybackMeses?num(atual.paybackMeses/12,1)+' anos ('+num(Math.round(atual.paybackMeses))+' meses)':'a calcular na proposta'));
+ linhas.push('','Sei que é uma simulação estimada e que o valor final vem após a análise da conta e a visita. Podem me passar a proposta completa?');
+ window.open('https://wa.me/5565996459307?text='+encodeURIComponent(linhas.join('\n')),'_blank');
+});
+</script>
+</body>
+</html>
